@@ -5,7 +5,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen flex">
       {/* Left side - Branding and features */}
-      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-primary via-primary/90 to-accent p-12 flex-col justify-between text-primary-foreground">
+      <div className="hidden lg:flex lg:w-1/2 bg-linear-to-br from-primary via-primary/90 to-accent p-12 flex-col justify-between text-primary-foreground">
         <div>
           <div className="flex items-center gap-3 mb-8">
             <div className="bg-primary-foreground/10 backdrop-blur-sm p-3 rounded-xl">
@@ -46,8 +46,8 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Right side - Login form */}
-      <div className="flex-1 flex items-center justify-center p-8">
+      {/* Right side - Login form (fondo claro que combina con el degradado verde) */}
+      <div className="flex-1 flex items-center justify-center p-8 bg-linear-to-br from-[#ecfff4] via-[#e6f9ec] to-[#dff5e6]">
         <div className="w-full max-w-md">
           <div className="lg:hidden mb-8 text-center">
             <div className="inline-flex items-center gap-2 mb-4">

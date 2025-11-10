@@ -15,6 +15,7 @@ export function LoginForm() {
   const router = useRouter()
   const { toast } = useToast()
   const [isLoading, setIsLoading] = useState(false)
+  const [activeTab, setActiveTab] = useState<'login' | 'register'>('login')
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -83,13 +84,18 @@ export function LoginForm() {
   }
 
   return (
-    <Card className="border-2">
+    // Usamos fondo claro para el formulario de inicio (combina con el degradado verde)
+    <Card className="border-2 bg-white text-black">
       <CardHeader className="space-y-1">
         <CardTitle className="text-2xl font-bold">Bienvenido</CardTitle>
-        <CardDescription>Ingresa tus credenciales para acceder a la plataforma</CardDescription>
+        <CardDescription>
+          {activeTab === 'login'
+            ? 'Ingresa tus credenciales para acceder a la plataforma'
+            : 'Rellena el formulario para crear tu cuenta. Después podrás iniciar sesión con tus credenciales.'}
+        </CardDescription>
       </CardHeader>
       <CardContent>
-        <Tabs defaultValue="login" className="w-full">
+  <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as 'login' | 'register')} className="w-full">
           <TabsList className="grid w-full grid-cols-2 mb-6">
             <TabsTrigger value="login">Iniciar Sesión</TabsTrigger>
             <TabsTrigger value="register">Registrarse</TabsTrigger>
