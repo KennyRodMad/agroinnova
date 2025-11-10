@@ -127,3 +127,21 @@
     @apply bg-black;
   }
 }
+
+/* Ocultar indicador de DevTools de Next.js en entorno de desarrollo
+   Estas reglas bloquean el pequeño botón flotante (ícono 'N') y los paneles
+   del overlay de depuración para evitar que aparezcan en la UI durante demos.
+   Solo aplica en desarrollo (Next sólo inyecta estos elementos cuando corre en dev).
+*/
+.dev-tools-indicator,
+.dev-tools-indicator-menu,
+.dev-tools-indicator-inner,
+.dev-tools-indicator-item,
+.dev-tools-indicator-footer,
+[data-nextjs-dialog-root],
+[data-nextjs-dialog],
+[data-nextjs-dev-overlay],
+[data-nextjs-dev-tool-style],
+[data-nextjs-toast] {
+  display: none !important;
+}
