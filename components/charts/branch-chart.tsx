@@ -9,11 +9,11 @@ interface BranchChartProps {
 }
 
 const COLORS = [
-  "hsl(var(--chart-1))",
-  "hsl(var(--chart-2))",
-  "hsl(var(--chart-3))",
-  "hsl(var(--chart-4))",
-  "hsl(var(--chart-5))"
+  "#06b6d4", // cyan
+  "#3b82f6", // blue
+  "#8b5cf6", // indigo
+  "#f97316", // orange
+  "#10b981", // green
 ]
 
 export function BranchChart({ data }: BranchChartProps) {
@@ -34,7 +34,7 @@ export function BranchChart({ data }: BranchChartProps) {
   }))
 
   return (
-    <Card className="border border-gray-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg hover:shadow-xl transition-shadow duration-300">
+    <Card className="border border-gray-800 bg-linear-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg hover:shadow-xl transition-shadow duration-300">
       <CardHeader className="pb-3">
         <CardTitle className="text-xl font-bold text-white">Distribución por Sucursal</CardTitle>
         <CardDescription className="text-sm text-gray-400">Participación de cada sucursal en ingresos totales</CardDescription>
@@ -55,7 +55,7 @@ export function BranchChart({ data }: BranchChartProps) {
               cx="50%"
               cy="50%"
               labelLine={false}
-              label={({ name, percentage }) => `${name}: ${percentage.toFixed(1)}%`}
+              label={(entry: any) => `${entry.name}: ${Number(entry.percentage ?? entry.payload?.percentage ?? 0).toFixed(1)}%`}
               outerRadius={120}
               innerRadius={40}
               fill="#8884d8"
@@ -73,14 +73,14 @@ export function BranchChart({ data }: BranchChartProps) {
             </Pie>
             <Tooltip
               contentStyle={{
-                backgroundColor: "hsl(var(--card))",
-                border: "2px solid hsl(var(--primary))",
+                backgroundColor: "rgba(6,8,15,0.88)",
+                border: `2px solid ${chartData[0]?.color ?? '#06b6d4'}`,
                 borderRadius: "12px",
-                boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+                boxShadow: "0 8px 24px rgba(2,6,23,0.6)",
                 padding: "12px",
               }}
               formatter={(value: number) => formatCurrency(value)}
-              labelStyle={{ fontWeight: "bold", marginBottom: "4px" }}
+              labelStyle={{ fontWeight: "700", marginBottom: "4px", color: "#e6f3ff" }}
             />
           </PieChart>
         </ResponsiveContainer>

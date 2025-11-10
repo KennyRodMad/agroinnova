@@ -25,7 +25,7 @@ export function ProductsChart({ data }: ProductsChartProps) {
   }))
 
   return (
-    <Card className="border border-gray-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg hover:shadow-xl transition-shadow duration-300">
+    <Card className="border border-gray-800 bg-linear-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg hover:shadow-xl transition-shadow duration-300">
       <CardHeader className="pb-3">
         <CardTitle className="text-xl font-bold text-white">Top Productos por Ingresos</CardTitle>
         <CardDescription className="text-sm text-gray-400">Los 8 productos con mayor generación de ingresos</CardDescription>
@@ -34,45 +34,46 @@ export function ProductsChart({ data }: ProductsChartProps) {
         <ResponsiveContainer width="100%" height={380}>
           <BarChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 60 }}>
             <defs>
+              {/* Ingresos: morado/indigo para contraste */}
               <linearGradient id="colorIngresos" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={1} />
-                <stop offset="50%" stopColor="hsl(var(--primary))" stopOpacity={0.8} />
-                <stop offset="95%" stopColor="hsl(var(--accent))" stopOpacity={0.6} />
+                <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.98} />
+                <stop offset="50%" stopColor="#8b5cf6" stopOpacity={0.75} />
+                <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0.45} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--muted))" opacity={0.3} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" opacity={0.18} />
             <XAxis 
               dataKey="producto" 
               className="text-xs" 
-              tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }}
+              tick={{ fill: "#cbd5e1", fontSize: 11 }}
               angle={-45}
               textAnchor="end"
               height={80}
             />
             <YAxis 
               className="text-xs" 
-              tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} 
+              tick={{ fill: "#cbd5e1", fontSize: 11 }} 
               tickFormatter={formatCurrency}
             />
             <Tooltip
               contentStyle={{
-                backgroundColor: "hsl(var(--card))",
-                border: "2px solid hsl(var(--primary))",
+                backgroundColor: "rgba(6,8,15,0.88)",
+                border: "2px solid rgba(139,92,246,0.9)",
                 borderRadius: "12px",
-                boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+                boxShadow: "0 8px 24px rgba(2,6,23,0.6)",
                 padding: "12px",
               }}
               formatter={(value: number, name: string) => [
                 name === "ingresos" ? formatCurrency(value) : value,
                 name === "ingresos" ? "Ingresos" : "Unidades",
               ]}
-              labelStyle={{ fontWeight: "bold", marginBottom: "4px" }}
+              labelStyle={{ fontWeight: "700", marginBottom: "4px", color: "#e6f3ff" }}
             />
             <Bar 
               dataKey="ingresos" 
               fill="url(#colorIngresos)" 
               radius={[10, 10, 0, 0]}
-              stroke="hsl(var(--primary))"
+              stroke="#7c3aed"
               strokeWidth={2}
             />
           </BarChart>
