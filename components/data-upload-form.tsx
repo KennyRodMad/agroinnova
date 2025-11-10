@@ -144,10 +144,10 @@ export function DataUploadForm() {
   }
 
   return (
-    <Card className="border-2">
+    <Card className="border border-gray-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg">
       <CardHeader>
-        <CardTitle>Importar Datos de Ventas</CardTitle>
-        <CardDescription>Elige cómo deseas ingresar la información de tus ventas</CardDescription>
+        <CardTitle className="text-white">Importar Datos de Ventas</CardTitle>
+        <CardDescription className="text-gray-400">Elige cómo deseas ingresar la información de tus ventas</CardDescription>
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="upload" className="w-full">
@@ -163,16 +163,16 @@ export function DataUploadForm() {
           </TabsList>
 
           <TabsContent value="upload" className="space-y-6">
-            <div className="border-2 border-dashed border-border rounded-xl p-8 text-center space-y-4">
+            <div className="border-2 border-dashed border-gray-700 rounded-xl p-8 text-center space-y-4 bg-gray-800/30">
               <div className="flex justify-center">
-                <div className="bg-primary/10 p-4 rounded-full">
+                <div className="bg-primary/20 p-4 rounded-full">
                   <FileSpreadsheet className="h-12 w-12 text-primary" />
                 </div>
               </div>
 
               <div>
-                <h3 className="font-semibold text-lg mb-2">Sube tu archivo Excel</h3>
-                <p className="text-sm text-muted-foreground mb-4">
+                <h3 className="font-semibold text-lg mb-2 text-white">Sube tu archivo Excel</h3>
+                <p className="text-sm text-gray-400 mb-4">
                   Formatos aceptados: .xlsx, .xls, .csv (máximo 10MB)
                 </p>
               </div>
@@ -187,9 +187,9 @@ export function DataUploadForm() {
                 />
 
                 {selectedFile && (
-                  <div className="bg-muted p-3 rounded-lg text-sm">
-                    <p className="font-medium">Archivo seleccionado:</p>
-                    <p className="text-muted-foreground">{selectedFile.name}</p>
+                  <div className="bg-gray-800 p-3 rounded-lg text-sm border border-gray-700">
+                    <p className="font-medium text-white">Archivo seleccionado:</p>
+                    <p className="text-gray-400">{selectedFile.name}</p>
                   </div>
                 )}
 
@@ -204,21 +204,21 @@ export function DataUploadForm() {
               </div>
             </div>
 
-            <div className="bg-muted/50 rounded-lg p-4 space-y-2">
-              <h4 className="font-semibold text-sm">Formato esperado del archivo CSV:</h4>
-              <p className="text-sm text-muted-foreground mb-2">
+            <div className="bg-gray-800/50 rounded-lg p-4 space-y-2 border border-gray-700">
+              <h4 className="font-semibold text-sm text-white">Formato esperado del archivo CSV:</h4>
+              <p className="text-sm text-gray-400 mb-2">
                 El archivo debe tener las siguientes columnas (en este orden):
               </p>
-              <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
-                <li><strong>Fecha</strong> - Fecha de venta (formato: YYYY-MM-DD)</li>
-                <li><strong>Producto</strong> - Nombre del producto</li>
-                <li><strong>Cantidad</strong> - Cantidad vendida (número)</li>
-                <li><strong>Precio Unitario</strong> - Precio por unidad (número)</li>
-                <li><strong>Total</strong> - Total de la venta (se calcula automáticamente si falta)</li>
-                <li><strong>Sucursal</strong> - Nombre de la sucursal (opcional)</li>
-                <li><strong>Fuente</strong> - Origen de los datos (opcional, por defecto: "file")</li>
+              <ul className="text-sm text-gray-400 space-y-1 list-disc list-inside">
+                <li><strong className="text-gray-300">Fecha</strong> - Fecha de venta (formato: YYYY-MM-DD)</li>
+                <li><strong className="text-gray-300">Producto</strong> - Nombre del producto</li>
+                <li><strong className="text-gray-300">Cantidad</strong> - Cantidad vendida (número)</li>
+                <li><strong className="text-gray-300">Precio Unitario</strong> - Precio por unidad (número)</li>
+                <li><strong className="text-gray-300">Total</strong> - Total de la venta (se calcula automáticamente si falta)</li>
+                <li><strong className="text-gray-300">Sucursal</strong> - Nombre de la sucursal (opcional)</li>
+                <li><strong className="text-gray-300">Fuente</strong> - Origen de los datos (opcional, por defecto: "file")</li>
               </ul>
-              <p className="text-xs text-muted-foreground mt-2">
+              <p className="text-xs text-gray-500 mt-2">
                 💡 Puedes exportar un CSV desde el módulo de Reportes para ver el formato exacto.
               </p>
             </div>

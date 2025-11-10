@@ -29,7 +29,7 @@ export default function AnalyticsPage() {
         <div className="flex items-center justify-center min-h-[400px]">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-            <p className="text-muted-foreground">Analizando datos...</p>
+            <p className="text-gray-400">Analizando datos...</p>
           </div>
         </div>
       </DashboardLayout>
@@ -41,16 +41,16 @@ export default function AnalyticsPage() {
       <DashboardLayout>
         <div className="space-y-6">
           <div>
-            <h1 className="text-3xl font-bold text-balance">Análisis de Ventas</h1>
-            <p className="text-muted-foreground mt-2">Visualiza patrones y tendencias de tus datos</p>
+            <h1 className="text-3xl font-bold text-balance text-white">Análisis de Ventas</h1>
+            <p className="text-gray-400 mt-2">Visualiza patrones y tendencias de tus datos</p>
           </div>
 
-          <Card className="border-2">
+          <Card className="border border-gray-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg">
             <CardContent className="pt-6">
               <div className="text-center py-12">
-                <Package className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
-                <h3 className="text-xl font-semibold mb-2">No hay datos para analizar</h3>
-                <p className="text-muted-foreground mb-6">Sube un archivo o ingresa datos manualmente para comenzar</p>
+                <Package className="h-16 w-16 text-gray-500 mx-auto mb-4" />
+                <h3 className="text-xl font-semibold mb-2 text-white">No hay datos para analizar</h3>
+                <p className="text-gray-400 mb-6">Sube un archivo o ingresa datos manualmente para comenzar</p>
                 <Link href="/dashboard/upload">
                   <Button>Cargar Datos</Button>
                 </Link>
@@ -78,59 +78,81 @@ export default function AnalyticsPage() {
     <DashboardLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-3xl font-bold text-balance">Análisis de Ventas</h1>
-          <p className="text-muted-foreground mt-2">
+          <h1 className="text-3xl font-bold text-balance text-white">Análisis de Ventas</h1>
+          <p className="text-gray-400 mt-2">
             Periodo: {analysis.summary.dateRange.start} - {analysis.summary.dateRange.end}
           </p>
         </div>
 
         {/* Summary Cards */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          <Card className="border-2">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Ingresos Totales</CardTitle>
-              <DollarSign className="h-5 w-5 text-primary" />
+          <Card className="border border-gray-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg hover:shadow-xl hover:border-primary/30 transition-all duration-300">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+              <CardTitle className="text-sm font-semibold text-white">Ingresos Totales</CardTitle>
+              <div className="bg-primary/20 p-2 rounded-lg">
+                <DollarSign className="h-5 w-5 text-primary" />
+              </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{formatCurrency(analysis.summary.totalRevenue)}</div>
-              <p className="text-xs text-muted-foreground mt-1">{analysis.summary.totalTransactions} transacciones</p>
+              <div className="text-3xl font-bold text-primary mb-1">{formatCurrency(analysis.summary.totalRevenue)}</div>
+              <p className="text-xs text-gray-400">{analysis.summary.totalTransactions} transacciones</p>
             </CardContent>
           </Card>
 
-          <Card className="border-2">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Unidades Vendidas</CardTitle>
-              <ShoppingCart className="h-5 w-5 text-primary" />
+          <Card className="border border-gray-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg hover:shadow-xl hover:border-accent/30 transition-all duration-300">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+              <CardTitle className="text-sm font-semibold text-white">Unidades Vendidas</CardTitle>
+              <div className="bg-accent/20 p-2 rounded-lg">
+                <ShoppingCart className="h-5 w-5 text-accent" />
+              </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{formatNumber(analysis.summary.totalSales)}</div>
-              <p className="text-xs text-muted-foreground mt-1">Total de productos</p>
+              <div className="text-3xl font-bold text-accent mb-1">{formatNumber(analysis.summary.totalSales)}</div>
+              <p className="text-xs text-gray-400">Total de productos</p>
             </CardContent>
           </Card>
 
-          <Card className="border-2">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Venta Promedio</CardTitle>
-              <TrendingUp className="h-5 w-5 text-primary" />
+          <Card className="border border-gray-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg hover:shadow-xl hover:border-blue-500/30 transition-all duration-300">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+              <CardTitle className="text-sm font-semibold text-white">Venta Promedio</CardTitle>
+              <div className="bg-blue-500/20 p-2 rounded-lg">
+                <TrendingUp className="h-5 w-5 text-blue-400" />
+              </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{formatCurrency(analysis.summary.averageTransaction)}</div>
-              <p className="text-xs text-muted-foreground mt-1">Por transacción</p>
+              <div className="text-3xl font-bold text-blue-400 mb-1">{formatCurrency(analysis.summary.averageTransaction)}</div>
+              <p className="text-xs text-gray-400">Por transacción</p>
             </CardContent>
           </Card>
 
-          <Card className="border-2">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Crecimiento</CardTitle>
-              {analysis.trends.growthRate >= 0 ? (
-                <TrendingUp className="h-5 w-5 text-accent" />
-              ) : (
-                <TrendingDown className="h-5 w-5 text-destructive" />
-              )}
+          <Card className={`border border-gray-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg hover:shadow-xl transition-all duration-300 ${
+            analysis.trends.growthRate >= 0 
+              ? "hover:border-green-500/30" 
+              : "hover:border-red-500/30"
+          }`}>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+              <CardTitle className="text-sm font-semibold text-white">Crecimiento</CardTitle>
+              <div className={`p-2 rounded-lg ${
+                analysis.trends.growthRate >= 0 
+                  ? "bg-green-500/20" 
+                  : "bg-red-500/20"
+              }`}>
+                {analysis.trends.growthRate >= 0 ? (
+                  <TrendingUp className="h-5 w-5 text-green-400" />
+                ) : (
+                  <TrendingDown className="h-5 w-5 text-red-400" />
+                )}
+              </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{analysis.trends.growthRate.toFixed(1)}%</div>
-              <p className="text-xs text-muted-foreground mt-1">En el periodo</p>
+              <div className={`text-3xl font-bold mb-1 ${
+                analysis.trends.growthRate >= 0 
+                  ? "text-green-400" 
+                  : "text-red-400"
+              }`}>
+                {analysis.trends.growthRate.toFixed(1)}%
+              </div>
+              <p className="text-xs text-gray-400">En el periodo</p>
             </CardContent>
           </Card>
         </div>
@@ -146,10 +168,10 @@ export default function AnalyticsPage() {
         <SalesChart data={analysis.topProducts} />
 
         {/* Top Products */}
-        <Card className="border-2">
+        <Card className="border border-gray-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg">
           <CardHeader>
-            <CardTitle>Productos Más Vendidos</CardTitle>
-            <CardDescription>Los productos con mayor generación de ingresos</CardDescription>
+            <CardTitle className="text-white">Productos Más Vendidos</CardTitle>
+            <CardDescription className="text-gray-400">Los productos con mayor generación de ingresos</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
@@ -163,7 +185,7 @@ export default function AnalyticsPage() {
                       <p className="font-medium">{product.product}</p>
                       <p className="font-semibold">{formatCurrency(product.totalRevenue)}</p>
                     </div>
-                    <div className="flex items-center justify-between text-sm text-muted-foreground">
+                    <div className="flex items-center justify-between text-sm text-gray-400">
                       <span>{formatNumber(product.totalSales)} unidades vendidas</span>
                       <span>{product.percentageOfTotal.toFixed(1)}% del total</span>
                     </div>
@@ -175,10 +197,10 @@ export default function AnalyticsPage() {
         </Card>
 
         {/* Branch Comparison */}
-        <Card className="border-2">
+        <Card className="border border-gray-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg">
           <CardHeader>
-            <CardTitle>Comparación por Sucursal</CardTitle>
-            <CardDescription>Rendimiento de ventas por ubicación</CardDescription>
+            <CardTitle className="text-white">Comparación por Sucursal</CardTitle>
+            <CardDescription className="text-gray-400">Rendimiento de ventas por ubicación</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-6">
@@ -186,19 +208,19 @@ export default function AnalyticsPage() {
                 <div key={branch.branch}>
                   <div className="flex items-center justify-between mb-2">
                     <h4 className="font-semibold">{branch.branch}</h4>
-                    <span className="text-sm text-muted-foreground">{branch.percentageOfTotal.toFixed(1)}%</span>
+                    <span className="text-sm text-gray-400">{branch.percentageOfTotal.toFixed(1)}%</span>
                   </div>
                   <div className="grid grid-cols-3 gap-4 mb-3">
                     <div>
-                      <p className="text-sm text-muted-foreground">Ingresos</p>
+                      <p className="text-sm text-gray-400">Ingresos</p>
                       <p className="font-semibold">{formatCurrency(branch.totalRevenue)}</p>
                     </div>
                     <div>
-                      <p className="text-sm text-muted-foreground">Unidades</p>
+                      <p className="text-sm text-gray-400">Unidades</p>
                       <p className="font-semibold">{formatNumber(branch.totalSales)}</p>
                     </div>
                     <div>
-                      <p className="text-sm text-muted-foreground">Transacciones</p>
+                      <p className="text-sm text-gray-400">Transacciones</p>
                       <p className="font-semibold">{branch.salesCount}</p>
                     </div>
                   </div>
@@ -219,10 +241,10 @@ export default function AnalyticsPage() {
         </Card>
 
         {/* Trends */}
-        <Card className="border-2">
+        <Card className="border border-gray-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg">
           <CardHeader>
-            <CardTitle>Tendencias y Patrones</CardTitle>
-            <CardDescription>Análisis de comportamiento temporal</CardDescription>
+            <CardTitle className="text-white">Tendencias y Patrones</CardTitle>
+            <CardDescription className="text-gray-400">Análisis de comportamiento temporal</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid gap-4 md:grid-cols-2">
@@ -235,14 +257,14 @@ export default function AnalyticsPage() {
               </div>
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <Calendar className="h-5 w-5 text-muted-foreground" />
+                  <Calendar className="h-5 w-5 text-gray-400" />
                   <span className="font-medium">Mes con Menor Demanda</span>
                 </div>
-                <p className="text-2xl font-bold text-muted-foreground">{analysis.trends.worstMonth}</p>
+                <p className="text-2xl font-bold text-gray-400">{analysis.trends.worstMonth}</p>
               </div>
               <div className="md:col-span-2 bg-muted/50 rounded-lg p-4">
                 <p className="font-medium mb-1">Patrón Estacional</p>
-                <p className="text-sm text-muted-foreground">{analysis.trends.seasonalPattern}</p>
+                <p className="text-sm text-gray-400">{analysis.trends.seasonalPattern}</p>
               </div>
             </div>
           </CardContent>
@@ -250,10 +272,10 @@ export default function AnalyticsPage() {
 
         {/* Low Performing Products */}
         {analysis.lowPerformingProducts.length > 0 && (
-          <Card className="border-2 border-amber-200 bg-amber-50/50 dark:bg-amber-950/20 dark:border-amber-900">
+          <Card className="border border-amber-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg border-amber-700/50">
             <CardHeader>
-              <CardTitle>Productos de Baja Rotación</CardTitle>
-              <CardDescription>Productos que requieren atención especial</CardDescription>
+            <CardTitle className="text-white">Productos de Baja Rotación</CardTitle>
+            <CardDescription className="text-gray-400">Productos que requieren atención especial</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
@@ -261,11 +283,11 @@ export default function AnalyticsPage() {
                   <div key={product.product} className="flex items-center justify-between">
                     <div>
                       <p className="font-medium">{product.product}</p>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-gray-400">
                         {formatNumber(product.totalSales)} unidades - {formatCurrency(product.totalRevenue)}
                       </p>
                     </div>
-                    <span className="text-sm text-muted-foreground">{product.percentageOfTotal.toFixed(1)}%</span>
+                    <span className="text-sm text-gray-400">{product.percentageOfTotal.toFixed(1)}%</span>
                   </div>
                 ))}
               </div>

@@ -88,7 +88,7 @@ export default function ReportsPage() {
         <div className="flex items-center justify-center min-h-[400px]">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-            <p className="text-muted-foreground">Generando recomendaciones...</p>
+            <p className="text-gray-400">Generando recomendaciones...</p>
           </div>
         </div>
       </DashboardLayout>
@@ -100,16 +100,16 @@ export default function ReportsPage() {
       <DashboardLayout>
         <div className="space-y-6">
           <div>
-            <h1 className="text-3xl font-bold text-balance">Reportes y Recomendaciones</h1>
-            <p className="text-muted-foreground mt-2">Obtén insights accionables para mejorar tu negocio</p>
+            <h1 className="text-3xl font-bold text-balance text-white">Reportes y Recomendaciones</h1>
+            <p className="text-gray-400 mt-2">Obtén insights accionables para mejorar tu negocio</p>
           </div>
 
-          <Card className="border-2">
+          <Card className="border border-gray-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg">
             <CardContent className="pt-6">
               <div className="text-center py-12">
-                <Lightbulb className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
-                <h3 className="text-xl font-semibold mb-2">No hay datos para generar recomendaciones</h3>
-                <p className="text-muted-foreground mb-6">Sube un archivo o ingresa datos manualmente para comenzar</p>
+                <Lightbulb className="h-16 w-16 text-gray-500 mx-auto mb-4" />
+                <h3 className="text-xl font-semibold mb-2 text-white">No hay datos para generar recomendaciones</h3>
+                <p className="text-gray-400 mb-6">Sube un archivo o ingresa datos manualmente para comenzar</p>
                 <Link href="/dashboard/upload">
                   <Button>Cargar Datos</Button>
                 </Link>
@@ -187,18 +187,18 @@ export default function ReportsPage() {
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-balance">Reportes y Recomendaciones</h1>
-            <p className="text-muted-foreground mt-2">
+            <h1 className="text-3xl font-bold text-balance text-white">Reportes y Recomendaciones</h1>
+            <p className="text-gray-400 mt-2">
               {recommendations.length} recomendaciones generadas automáticamente
             </p>
           </div>
         </div>
 
         {/* Export Options */}
-        <Card className="border-2 bg-muted/30">
+        <Card className="border border-gray-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg">
           <CardHeader>
-            <CardTitle>Exportar Datos y Reportes</CardTitle>
-            <CardDescription>Descarga tus análisis y recomendaciones en diferentes formatos</CardDescription>
+            <CardTitle className="text-white">Exportar Datos y Reportes</CardTitle>
+            <CardDescription className="text-gray-400">Descarga tus análisis y recomendaciones en diferentes formatos</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -210,7 +210,7 @@ export default function ReportsPage() {
                 <FileText className="h-8 w-8 text-primary" />
                 <div className="text-center">
                   <p className="font-semibold">Reporte Completo</p>
-                  <p className="text-xs text-muted-foreground">Análisis + Recomendaciones</p>
+                  <p className="text-xs text-gray-400">Análisis + Recomendaciones</p>
                 </div>
               </Button>
 
@@ -222,7 +222,7 @@ export default function ReportsPage() {
                 <FileSpreadsheet className="h-8 w-8 text-accent" />
                 <div className="text-center">
                   <p className="font-semibold">Datos de Ventas</p>
-                  <p className="text-xs text-muted-foreground">CSV con todas las ventas</p>
+                  <p className="text-xs text-gray-400">CSV con todas las ventas</p>
                 </div>
               </Button>
 
@@ -234,7 +234,7 @@ export default function ReportsPage() {
                 <FileSpreadsheet className="h-8 w-8 text-accent" />
                 <div className="text-center">
                   <p className="font-semibold">Análisis de Productos</p>
-                  <p className="text-xs text-muted-foreground">CSV con métricas</p>
+                  <p className="text-xs text-gray-400">CSV con métricas</p>
                 </div>
               </Button>
 
@@ -246,7 +246,7 @@ export default function ReportsPage() {
                 <FileJson className="h-8 w-8 text-blue-500" />
                 <div className="text-center">
                   <p className="font-semibold">Datos JSON</p>
-                  <p className="text-xs text-muted-foreground">Análisis completo</p>
+                  <p className="text-xs text-gray-400">Análisis completo</p>
                 </div>
               </Button>
             </div>
@@ -255,36 +255,36 @@ export default function ReportsPage() {
 
         {/* Summary Cards */}
         <div className="grid gap-6 md:grid-cols-3">
-          <Card className="border-2 border-red-200 bg-red-50/50 dark:bg-red-950/20 dark:border-red-900">
+          <Card className="border border-red-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg border-red-700/50">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Alto Impacto</CardTitle>
-              <AlertTriangle className="h-5 w-5 text-red-600 dark:text-red-400" />
+              <CardTitle className="text-sm font-medium text-white">Alto Impacto</CardTitle>
+              <AlertTriangle className="h-5 w-5 text-red-400" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{highImpactRecs.length}</div>
-              <p className="text-xs text-muted-foreground mt-1">Requieren atención inmediata</p>
+              <div className="text-2xl font-bold text-white">{highImpactRecs.length}</div>
+              <p className="text-xs text-gray-400 mt-1">Requieren atención inmediata</p>
             </CardContent>
           </Card>
 
-          <Card className="border-2 border-amber-200 bg-amber-50/50 dark:bg-amber-950/20 dark:border-amber-900">
+          <Card className="border border-amber-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg border-amber-700/50">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Impacto Medio</CardTitle>
-              <Info className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+              <CardTitle className="text-sm font-medium text-white">Impacto Medio</CardTitle>
+              <Info className="h-5 w-5 text-amber-400" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{mediumImpactRecs.length}</div>
-              <p className="text-xs text-muted-foreground mt-1">Planifica su implementación</p>
+              <div className="text-2xl font-bold text-white">{mediumImpactRecs.length}</div>
+              <p className="text-xs text-gray-400 mt-1">Planifica su implementación</p>
             </CardContent>
           </Card>
 
-          <Card className="border-2 border-blue-200 bg-blue-50/50 dark:bg-blue-950/20 dark:border-blue-900">
+          <Card className="border border-blue-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg border-blue-700/50">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Bajo Impacto</CardTitle>
-              <Lightbulb className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+              <CardTitle className="text-sm font-medium text-white">Bajo Impacto</CardTitle>
+              <Lightbulb className="h-5 w-5 text-blue-400" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{lowImpactRecs.length}</div>
-              <p className="text-xs text-muted-foreground mt-1">Mejoras incrementales</p>
+              <div className="text-2xl font-bold text-white">{lowImpactRecs.length}</div>
+              <p className="text-xs text-gray-400 mt-1">Mejoras incrementales</p>
             </CardContent>
           </Card>
         </div>
@@ -292,19 +292,19 @@ export default function ReportsPage() {
         {/* High Impact Recommendations */}
         {highImpactRecs.length > 0 && (
           <div className="space-y-4">
-            <h2 className="text-xl font-semibold">Recomendaciones Prioritarias</h2>
+            <h2 className="text-xl font-semibold text-white">Recomendaciones Prioritarias</h2>
             {highImpactRecs.map((rec) => (
-              <Card key={rec.id} className="border-2">
+              <Card key={rec.id} className="border border-gray-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg">
                 <CardHeader>
                   <div className="flex items-start justify-between">
                     <div className="flex items-start gap-3">
                       <div className={`${getTypeColor(rec.type)} mt-1`}>{getTypeIcon(rec.type)}</div>
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
-                          <CardTitle className="text-lg">{rec.title}</CardTitle>
+                          <CardTitle className="text-lg text-white">{rec.title}</CardTitle>
                           {getCategoryIcon(rec.category)}
                         </div>
-                        <CardDescription>{rec.description}</CardDescription>
+                        <CardDescription className="text-gray-400">{rec.description}</CardDescription>
                       </div>
                     </div>
                     {getImpactBadge(rec.impact)}
@@ -312,10 +312,10 @@ export default function ReportsPage() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-2">
-                    <p className="font-semibold text-sm">Acciones recomendadas:</p>
+                    <p className="font-semibold text-sm text-white">Acciones recomendadas:</p>
                     <ul className="space-y-2">
                       {rec.actionItems.map((action, index) => (
-                        <li key={index} className="flex items-start gap-2 text-sm">
+                        <li key={index} className="flex items-start gap-2 text-sm text-gray-300">
                           <span className="text-primary mt-1">•</span>
                           <span>{action}</span>
                         </li>
@@ -331,19 +331,19 @@ export default function ReportsPage() {
         {/* Medium Impact Recommendations */}
         {mediumImpactRecs.length > 0 && (
           <div className="space-y-4">
-            <h2 className="text-xl font-semibold">Oportunidades de Mejora</h2>
+            <h2 className="text-xl font-semibold text-white">Oportunidades de Mejora</h2>
             {mediumImpactRecs.map((rec) => (
-              <Card key={rec.id} className="border-2">
+              <Card key={rec.id} className="border border-gray-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg">
                 <CardHeader>
                   <div className="flex items-start justify-between">
                     <div className="flex items-start gap-3">
                       <div className={`${getTypeColor(rec.type)} mt-1`}>{getTypeIcon(rec.type)}</div>
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
-                          <CardTitle className="text-lg">{rec.title}</CardTitle>
+                          <CardTitle className="text-lg text-white">{rec.title}</CardTitle>
                           {getCategoryIcon(rec.category)}
                         </div>
-                        <CardDescription>{rec.description}</CardDescription>
+                        <CardDescription className="text-gray-400">{rec.description}</CardDescription>
                       </div>
                     </div>
                     {getImpactBadge(rec.impact)}
@@ -351,10 +351,10 @@ export default function ReportsPage() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-2">
-                    <p className="font-semibold text-sm">Acciones recomendadas:</p>
+                    <p className="font-semibold text-sm text-white">Acciones recomendadas:</p>
                     <ul className="space-y-2">
                       {rec.actionItems.map((action, index) => (
-                        <li key={index} className="flex items-start gap-2 text-sm">
+                        <li key={index} className="flex items-start gap-2 text-sm text-gray-300">
                           <span className="text-primary mt-1">•</span>
                           <span>{action}</span>
                         </li>
@@ -370,19 +370,19 @@ export default function ReportsPage() {
         {/* Low Impact Recommendations */}
         {lowImpactRecs.length > 0 && (
           <div className="space-y-4">
-            <h2 className="text-xl font-semibold">Sugerencias Adicionales</h2>
+            <h2 className="text-xl font-semibold text-white">Sugerencias Adicionales</h2>
             {lowImpactRecs.map((rec) => (
-              <Card key={rec.id} className="border-2">
+              <Card key={rec.id} className="border border-gray-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg">
                 <CardHeader>
                   <div className="flex items-start justify-between">
                     <div className="flex items-start gap-3">
                       <div className={`${getTypeColor(rec.type)} mt-1`}>{getTypeIcon(rec.type)}</div>
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
-                          <CardTitle className="text-lg">{rec.title}</CardTitle>
+                          <CardTitle className="text-lg text-white">{rec.title}</CardTitle>
                           {getCategoryIcon(rec.category)}
                         </div>
-                        <CardDescription>{rec.description}</CardDescription>
+                        <CardDescription className="text-gray-400">{rec.description}</CardDescription>
                       </div>
                     </div>
                     {getImpactBadge(rec.impact)}
@@ -390,10 +390,10 @@ export default function ReportsPage() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-2">
-                    <p className="font-semibold text-sm">Acciones recomendadas:</p>
+                    <p className="font-semibold text-sm text-white">Acciones recomendadas:</p>
                     <ul className="space-y-2">
                       {rec.actionItems.map((action, index) => (
-                        <li key={index} className="flex items-start gap-2 text-sm">
+                        <li key={index} className="flex items-start gap-2 text-sm text-gray-300">
                           <span className="text-primary mt-1">•</span>
                           <span>{action}</span>
                         </li>

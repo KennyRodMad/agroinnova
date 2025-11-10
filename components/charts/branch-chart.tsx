@@ -8,7 +8,13 @@ interface BranchChartProps {
   data: BranchAnalysis[]
 }
 
-const COLORS = ["hsl(var(--chart-1))", "hsl(var(--chart-2))", "hsl(var(--chart-3))"]
+const COLORS = [
+  "hsl(var(--chart-1))",
+  "hsl(var(--chart-2))",
+  "hsl(var(--chart-3))",
+  "hsl(var(--chart-4))",
+  "hsl(var(--chart-5))"
+]
 
 export function BranchChart({ data }: BranchChartProps) {
   const formatCurrency = (value: number) => {
@@ -28,43 +34,68 @@ export function BranchChart({ data }: BranchChartProps) {
   }))
 
   return (
-    <Card className="border-2">
-      <CardHeader>
-        <CardTitle>Distribución por Sucursal</CardTitle>
-        <CardDescription>Participación de cada sucursal en ingresos totales</CardDescription>
+    <Card className="border border-gray-800 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 shadow-lg hover:shadow-xl transition-shadow duration-300">
+      <CardHeader className="pb-3">
+        <CardTitle className="text-xl font-bold text-white">Distribución por Sucursal</CardTitle>
+        <CardDescription className="text-sm text-gray-400">Participación de cada sucursal en ingresos totales</CardDescription>
       </CardHeader>
       <CardContent>
-        <ResponsiveContainer width="100%" height={350}>
+        <ResponsiveContainer width="100%" height={380}>
           <PieChart>
+            <defs>
+              {chartData.map((entry, index) => (
+                <linearGradient key={`gradient-${index}`} id={`gradient-${index}`} x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor={entry.color} stopOpacity={1} />
+                  <stop offset="100%" stopColor={entry.color} stopOpacity={0.7} />
+                </linearGradient>
+              ))}
+            </defs>
             <Pie
               data={chartData}
               cx="50%"
               cy="50%"
               labelLine={false}
               label={({ name, percentage }) => `${name}: ${percentage.toFixed(1)}%`}
-              outerRadius={100}
+              outerRadius={120}
+              innerRadius={40}
               fill="#8884d8"
               dataKey="value"
+              stroke="hsl(var(--card))"
+              strokeWidth={3}
             >
               {chartData.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={entry.color} />
+                <Cell 
+                  key={`cell-${index}`} 
+                  fill={`url(#gradient-${index})`}
+                  style={{ filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.1))" }}
+                />
               ))}
             </Pie>
             <Tooltip
               contentStyle={{
                 backgroundColor: "hsl(var(--card))",
-                border: "1px solid hsl(var(--border))",
-                borderRadius: "8px",
+                border: "2px solid hsl(var(--primary))",
+                borderRadius: "12px",
+                boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+                padding: "12px",
               }}
               formatter={(value: number) => formatCurrency(value)}
+              labelStyle={{ fontWeight: "bold", marginBottom: "4px" }}
             />
           </PieChart>
         </ResponsiveContainer>
-        <div className="flex justify-center gap-6 mt-4">
-          {chartData.map((item) => (
-            <div key={item.name} className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }} />
-              <span className="text-sm font-medium">{item.name}</span>
+        <div className="flex flex-wrap justify-center gap-4 mt-6">
+          {chartData.map((item, index) => (
+            <div 
+              key={item.name} 
+              className="flex items-center gap-2 px-3 py-2 bg-muted/50 rounded-lg border border-border/50"
+            >
+              <div 
+                className="w-4 h-4 rounded-full shadow-sm" 
+                style={{ backgroundColor: item.color }}
+              />
+              <span className="text-sm font-semibold">{item.name}</span>
+              <span className="text-xs text-muted-foreground">({item.percentage.toFixed(1)}%)</span>
             </div>
           ))}
         </div>
